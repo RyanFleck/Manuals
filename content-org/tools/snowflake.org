@@ -111,10 +111,8 @@ that must be read or written are loaded during a query.
 Table data storage is billed at a flat rate per month, and only
 accessible via Snowflake queries.
 
-
 *Fun fact:* /I have been informed that the micro-partition file extension ~.fdn~
 stands for "Flocon de Neige" which is "Flake of Snow" in French!/
-
 
 *** Query Processing Layer
 :PROPERTIES:
@@ -848,12 +846,12 @@ result view) you will see a few important details:
 - *Bytes spilled to remote storage* (ex. 2.45MB) occurs when a warehouse
   has insufficient memory, beyond the local storage on the warehouse.
 
-*  SPs & UDFs - Snowflake Scripting
+*  Snowflake Scripting - SP, UDF, UDTF
 
 The [[https://docs.snowflake.com/en/developer-guide/snowflake-scripting/index][Snowflake Scripting Developer Guide]] provides a comprehensive
 guide, but here are the basics in a nutshell:
 
-1. The language is imperative and lexically scoped.
+1. The language is imperative and lexically[fn:10] scoped.
 2. Most of the common and familiar SQL commands are available.
 3. There are lots of weird edge cases and sql/object/bound data is all
    handled slightly differently.
@@ -1343,7 +1341,6 @@ Identify, understand, and limit costs with *monitoring*.
 2. *RBAC*: Role-Based Access Control (key)
 3. *UBAC*: User-Based Access Control
 
-
 ** RBAC
 
 - Roles can be applied with ~GRANT~
@@ -1575,7 +1572,6 @@ IF(IS_NULL_VALUE(:OBJECT:test)) THEN
 END IF;
 #+end_src
 
-
 *** Returning in Anonymous Blocks
 
 Returning something in an anonymous nested block will terminate the
@@ -1683,7 +1679,12 @@ agents, and much more.
 
 * Footnotes
 
+[fn:10] *Lexical Scoping* means that variables are available in any
+nested inner blocks, will shadow outer block variables, and are not
+available outside of their blocks (inside DEFINE or after LET.)
+
 [fn:9] Snowflake: [[https://docs.snowflake.com/en/sql-reference/transactions#resource-locking][Transactions: Resource Locking]]
+
 [fn:8] *ACID*: Atomicity, Consistency, Isolation, Durability, see [[https://en.wikipedia.org/wiki/ACID][wikipedia: ACID]]
 
 [fn:7] *Apache Iceberg* data format, see [[https://iceberg.apache.org/]]

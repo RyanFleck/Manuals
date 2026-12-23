@@ -867,12 +867,12 @@ result view) you will see a few important details:
     has insufficient memory, beyond the local storage on the warehouse.
 
 
-# SPs &amp; UDFs - Snowflake Scripting {#sps-and-udfs-snowflake-scripting}
+# Snowflake Scripting - SP, UDF, UDTF {#snowflake-scripting-sp-udf-udtf}
 
 The [Snowflake Scripting Developer Guide](https://docs.snowflake.com/en/developer-guide/snowflake-scripting/index) provides a comprehensive
 guide, but here are the basics in a nutshell:
 
-1.  The language is imperative and lexically scoped.
+1.  The language is imperative and lexically[^fn:9] scoped.
 2.  Most of the common and familiar SQL commands are available.
 3.  There are lots of weird edge cases and sql/object/bound data is all
     handled slightly differently.
@@ -883,7 +883,7 @@ guide, but here are the basics in a nutshell:
 -   Stored procedures in SQL, JavaScript, Python
 -   UDFs in SQL, JS, Python, Java, and Scala
 -   When, why, how, and the results of these calls
--   What is Snowpark[^fn:9], how does it work?
+-   What is Snowpark[^fn:10], how does it work?
 
 
 ## DECLARE &amp; Snowflake Scripting Blocks {#declare-and-snowflake-scripting-blocks}
@@ -1015,7 +1015,7 @@ SYSTEM$TYPEOF
 
 **Stored procedures** are named collections of SQL statements. In
 Snowflake, these can be created with Snowflake Scripting (SQL) but
-also JavaScript and via Snowpark[^fn:9].
+also JavaScript and via Snowpark[^fn:10].
 
 SPs cannot be called in SQL statements, but _can_ make use of the
 Snowpark API. **The primary goal is to cause side effects in the system.**
@@ -1745,5 +1745,8 @@ agents, and much more.
 [^fn:6]: **Apache Iceberg** data format, see <https://iceberg.apache.org/>
 [^fn:7]: **ACID**: Atomicity, Consistency, Isolation, Durability, see [wikipedia: ACID](https://en.wikipedia.org/wiki/ACID)
 [^fn:8]: Snowflake: [Transactions: Resource Locking](https://docs.snowflake.com/en/sql-reference/transactions#resource-locking)
-[^fn:9]: [Snowpark](https://www.snowflake.com/en/product/features/snowpark/) is a multi-language framework for executing remote
+[^fn:9]: **Lexical Scoping** means that variables are available in any
+    nested inner blocks, will shadow outer block variables, and are not
+    available outside of their blocks (inside DEFINE or after LET.)
+[^fn:10]: [Snowpark](https://www.snowflake.com/en/product/features/snowpark/) is a multi-language framework for executing remote
     data operations within Snowflake warehouses, close to the data.
